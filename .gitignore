@@ -1,0 +1,5 @@
+node_modules/
+backend/models/
+backend/session_data/
+.env.local
+.env.*.local

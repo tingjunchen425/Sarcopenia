@@ -1,0 +1,21 @@
+Options -MultiViews
+
+# 允許此頁面使用攝影機（覆蓋上層的 Permissions-Policy 限制）
+<IfModule mod_headers.c>
+    Header always set Permissions-Policy "camera=*, microphone=(), geolocation=()"
+</IfModule>
+
+RewriteEngine On
+
+# 靜態資源直接服務
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# (目前已棄用)
+# /api/ 路徑交給 Passenger Python App 處理（讓 Cpanel Passenger 接管）
+# RewriteRule ^api(/.*)?$ api$1 [QSA,L]
+# ─────────────────────────────────────────────
+
+# 其他所有路徑導向前端 index.html（React SPA）
+RewriteRule ^ index.html [L]
